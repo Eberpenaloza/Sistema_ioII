@@ -2,11 +2,13 @@
 
 Sistema de apoyo a la toma de decisiones para **Boulevard Import S.A.C.** (caso simulado con fines académicos), desarrollado para el curso de Investigación Operativa II con Python, Streamlit y SQLite.
 
-El sistema tiene tres módulos:
+El sistema tiene cinco módulos:
 
 - **PERT/CPM:** planificación de proyectos, ruta crítica, diagrama de red, cronograma Gantt y seguimiento.
 - **Inventarios:** clasificación ABC, lote económico (EOQ), stock de seguridad y punto de pedido.
 - **Teoría de decisiones:** criterios bajo incertidumbre, valor esperado, VEIP y árbol de decisión.
+- **Teoría de colas:** modelos M/M/1, M/G/1, M/M/s y M/M/1/N (población finita), medidas de desempeño (ρ, P₀, L, Lq, W, Wq, Pₙ) y costos con número óptimo de servidores.
+- **Pronósticos:** semipromedios, mínimos cuadrados, estacional (índice simple o razón al promedio móvil), promedio móvil simple y ponderado, suavización exponencial y medidas de error (ME, MAD, MSE, MAPE).
 
 ## Requisitos previos
 
@@ -27,7 +29,9 @@ sistema_io2/
 └── modulos/
     ├── pert_cpm/              ← Módulo PERT/CPM
     ├── inventarios/           ← Módulo de Inventarios
-    └── teoria_decisiones/     ← Módulo de Teoría de decisiones
+    ├── teoria_decisiones/     ← Módulo de Teoría de decisiones
+    ├── teoria_colas/          ← Módulo de Teoría de colas
+    └── pronosticos/           ← Módulo de Pronósticos
 ```
 
 Cada módulo contiene `calculos.py` (fórmulas) e `interfaz.py` (pantalla en Streamlit).

@@ -10,15 +10,22 @@ from base_datos import inicializar_base_datos
 from modulos.pert_cpm import mostrar_pert_cpm
 from modulos.inventarios import mostrar_inventarios
 from modulos.teoria_decisiones import mostrar_teoria_decisiones
+from modulos.teoria_colas import mostrar_teoria_colas
+from modulos.pronosticos import mostrar_pronosticos
 
 inicializar_base_datos()
 
 st.title("Sistema de apoyo a la toma de decisiones - Boulevard Import S.A.C.")
 
-pestana_pert, pestana_inventarios, pestana_decisiones = st.tabs(["PERT/CPM", "Inventarios", "Teoría de decisiones"])
+pestana_pert, pestana_inventarios, pestana_decisiones, pestana_colas, pestana_pronosticos = st.tabs(
+    ["PERT/CPM", "Inventarios", "Teoría de decisiones", "Teoría de colas", "Pronósticos"])
 with pestana_pert:
     mostrar_pert_cpm()
 with pestana_inventarios:
     mostrar_inventarios()
 with pestana_decisiones:
     mostrar_teoria_decisiones()
+with pestana_colas:
+    mostrar_teoria_colas()
+with pestana_pronosticos:
+    mostrar_pronosticos()
