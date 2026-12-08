@@ -36,7 +36,7 @@ def mostrar_pronosticos():
         tabla = anios = None
 
     params = _parametros(metodo, params, k)
-    if st.button("💾 Guardar caso", key="guardar_pron"):
+    if st.button("💾 Guardar caso", key="guardar_pron", type="primary"):
         _guardar_caso(k, metodo, serie, tabla, anios, params, caso)
 
     try:

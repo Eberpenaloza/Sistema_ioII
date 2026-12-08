@@ -12,7 +12,7 @@ COLUMNAS_EOQ = ["nombre", "Q*", "Pedidos/año", "Días entre pedidos", "Costo pe
 def mostrar_inventarios():
     dias, z = _editar_parametros()
     productos = _editar_productos()
-    if st.button("💾 Guardar inventario"):
+    if st.button("💾 Guardar inventario", type="primary"):
         _guardar_inventario(productos, dias, z)
 
     d = productos_validos(productos)

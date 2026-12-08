@@ -15,7 +15,7 @@ def mostrar_pert_cpm():
     modo = st.radio("Método", ["CPM", "PERT"], index=["CPM", "PERT"].index(proyecto.modo), horizontal=True)
     actividades = _editar_actividades(proyecto, modo)
     plazo = st.number_input("Plazo objetivo T (para PERT)", value=float(proyecto.plazo))
-    if st.button("💾 Guardar proyecto"):
+    if st.button("💾 Guardar proyecto", type="primary"):
         _guardar_proyecto(int(proyecto.id), modo, plazo, actividades)
 
     R, errores = calcular_red(actividades, modo)

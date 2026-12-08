@@ -14,7 +14,7 @@ UNIDADES = {"hora": 60, "minuto": 1, "día": 1440}  # minutos que tiene cada uni
 def mostrar_teoria_colas():
     caso = _seleccionar_caso()
     datos = _editar_datos(caso)
-    if st.button("💾 Guardar caso", key="guardar_cola"):
+    if st.button("💾 Guardar caso", key="guardar_cola", type="primary"):
         _guardar_caso(int(caso.id), datos)
 
     try:

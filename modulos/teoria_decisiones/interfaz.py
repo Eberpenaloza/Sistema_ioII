@@ -18,7 +18,7 @@ def mostrar_teoria_decisiones():
     escenarios = [e.strip() for e in st.text_input("Escenarios (separados por coma)", caso.estados).split(",")
                   if e.strip()]
     matriz, probabilidades = _editar_matriz(caso, escenarios)
-    if st.button("💾 Guardar caso"):
+    if st.button("💾 Guardar caso", type="primary"):
         _guardar_caso(int(caso.id), tipo, alpha, escenarios, matriz, probabilidades)
 
     matriz = matriz.dropna(subset=["Alternativa"])

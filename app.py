@@ -12,8 +12,14 @@ from modulos.inventarios import mostrar_inventarios
 from modulos.teoria_decisiones import mostrar_teoria_decisiones
 from modulos.teoria_colas import mostrar_teoria_colas
 from modulos.pronosticos import mostrar_pronosticos
+from utilidades import aplicar_modo_navideno, nieve, toggle_navidad
 
 inicializar_base_datos()
+
+navidad = toggle_navidad()
+if navidad:
+    aplicar_modo_navideno()
+nieve(navidad)
 
 st.title("Sistema de apoyo a la toma de decisiones - Boulevard Import S.A.C.")
 
