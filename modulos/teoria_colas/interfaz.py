@@ -140,7 +140,7 @@ def _mostrar_costos(d, r):
                          value=d["cw"], key=f"cw_{k}")
     horas = c3.number_input("h: unidades de tiempo que opera el sistema", min_value=0.0, value=d["horas"],
                             key=f"horas_{k}")
-    diapositiva = st.checkbox("Usar la fórmula de la diapositiva: Cespera = Cw·S·h·L (multiplica también por S)",
+    diapositiva = st.checkbox("Usar la fórmula: Cespera = Cw·S·h·L (multiplica también por S)",
                               key=f"diapo_{k}")
     st.caption("Por defecto: Cespera = Cw·h·L, el costo de espera de los clientes en el sistema; "
                "no depende del número de servidores salvo a través de L.")

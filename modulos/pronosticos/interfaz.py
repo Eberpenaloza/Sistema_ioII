@@ -73,8 +73,8 @@ def _seleccionar_caso():
 
 def _editar_serie(caso):
     df = pd.DataFrame(json.loads(caso.serie), columns=["Periodo", "Ventas"])
-    st.caption("Ingrese el histórico en orden cronológico. Los datos iniciales son ejemplos de las diapositivas "
-               "de clase; reemplácelos con las ventas del caso.")
+    st.caption("Ingrese el histórico en orden cronológico. Los datos iniciales son ejemplos "
+               "; reemplácelos con las ventas del caso.")
     serie = st.data_editor(df, num_rows="dynamic", width="stretch", key=f"serie_{caso.id}")
     serie = serie.dropna(subset=["Ventas"]).assign(Periodo=lambda t: t.Periodo.fillna("").astype(str))
     return serie.reset_index(drop=True)
@@ -157,7 +157,7 @@ def _mostrar_semipromedios(etiquetas, y, params):
     c[1].metric("a = 2.º semipromedio", f"{r['a']:,.2f}")
     c[2].metric("b", f"{r['b']:,.2f}")
     c[3].metric("Ecuación", f"Yc = {r['a']:,.0f} + {r['b']:,.0f}·x")
-    st.caption("x se cuenta desde el origen x = 0 de la diapositiva (ver tabla); "
+    st.caption("x se cuenta desde el origen x = 0 (ver tabla); "
                "con una cantidad impar de datos, el dato central se reparte mitad en cada grupo.")
     futuras = _etiquetas_futuras(etiquetas, h)
     tabla = pd.DataFrame({"Período": etiquetas + futuras, "x": list(r["x_hist"]) + list(r["x_fut"]),

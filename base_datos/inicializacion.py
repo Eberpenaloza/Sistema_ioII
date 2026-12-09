@@ -2,6 +2,7 @@
 import json
 
 from .conexion import ejecutar, ejecutar_varios, consultar
+from .ejemplos_pd import EJEMPLOS_PD
 
 TABLAS = [
     """CREATE TABLE IF NOT EXISTS proyectos(
@@ -27,6 +28,8 @@ TABLAS = [
     """CREATE TABLE IF NOT EXISTS pronosticos(
            id INTEGER PRIMARY KEY, nombre TEXT UNIQUE, metodo TEXT,
            serie TEXT, tabla TEXT, params TEXT)""",
+    """CREATE TABLE IF NOT EXISTS prog_dinamica(
+           id INTEGER PRIMARY KEY, nombre TEXT UNIQUE, modelo TEXT, datos TEXT)""",
 ]
 
 ACTIVIDADES_EJEMPLO = [
@@ -95,6 +98,9 @@ def inicializar_base_datos():
         ejecutar_varios("INSERT INTO pronosticos(nombre,metodo,serie,tabla,params) VALUES(?,?,?,?,?)",
                         [(n, m, json.dumps(se), json.dumps(ta), json.dumps(pa))
                          for n, m, se, ta, pa in PRONOSTICOS_EJEMPLO])
+    if consultar("SELECT COUNT(*) n FROM prog_dinamica").n[0] == 0:
+        ejecutar_varios("INSERT INTO prog_dinamica(nombre,modelo,datos) VALUES(?,?,?)",
+                        [(n, m, json.dumps(d)) for n, m, d in EJEMPLOS_PD])
 
 
 def _cargar_datos_ejemplo():
